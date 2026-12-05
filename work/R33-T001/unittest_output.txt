@@ -1,0 +1,19 @@
+$ python3 -m unittest discover -s course-labs/r33-t001 -p "test_*.py" -v
+exit_code=0
+
+test_duplicate_record_id_fails_with_specific_reason (test_validator.TestSchemaValidator.test_duplicate_record_id_fails_with_specific_reason) ... ok
+test_malformed_numeric_data_fails_with_specific_reason (test_validator.TestSchemaValidator.test_malformed_numeric_data_fails_with_specific_reason) ... ok
+test_malformed_tensor_data_fails_with_specific_reason (test_validator.TestSchemaValidator.test_malformed_tensor_data_fails_with_specific_reason) ... ok
+test_malformed_text_fails_with_specific_reason (test_validator.TestSchemaValidator.test_malformed_text_fails_with_specific_reason) ... ok
+test_missing_ids_fail_with_specific_fields_and_reasons (test_validator.TestSchemaValidator.test_missing_ids_fail_with_specific_fields_and_reasons) ... ok
+test_no_silent_dropping_across_multiple_invalid_records (test_validator.TestSchemaValidator.test_no_silent_dropping_across_multiple_invalid_records) ... ok
+test_valid_fixture_passes (test_validator.TestSchemaValidator.test_valid_fixture_passes) ... ok
+test_valid_fixture_with_matching_feature_tensor_passes (test_validator.TestSchemaValidator.test_valid_fixture_with_matching_feature_tensor_passes) ... ok
+test_fixed_stratified_split_is_deterministic_disjoint_and_balanced (test_validator.TestSyntheticFixtureAndSplit.test_fixed_stratified_split_is_deterministic_disjoint_and_balanced) ... ok
+test_literal_eight_row_fixture_values (test_validator.TestSyntheticFixtureAndSplit.test_literal_eight_row_fixture_values) ... ok
+test_synthetic_fixture_is_explicitly_labelled_non_real (test_validator.TestSyntheticFixtureAndSplit.test_synthetic_fixture_is_explicitly_labelled_non_real) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
