@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-06T09:16:02.203117+00:00",
+  "python_version": "3.15.2",
+  "python_implementation": "CPython",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "offline_cpu_only": true,
+  "third_party_dependencies": [],
+  "git": {
+    "branch": "R33-T002",
+    "head_commit": "ef1c9f5"
+  }
+}

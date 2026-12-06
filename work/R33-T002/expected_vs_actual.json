@@ -1,0 +1,103 @@
+{
+  "task_id": "R33-T002",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t002 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 8
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert test split == ['r999'] instead of ['r6']",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t002'); from fixture import SYNTHETIC_FIXTURE; from manifest import build_split_manifest; m = build_split_manifest(SYNTHETIC_FIXTURE); assert m['splits']['test'] == ['r999'], 'expected r999, got ' + str(m['splits']['test'])\n                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected r999, got ['r6']",
+    "passed": true
+  },
+  "manifest_cases": [
+    {
+      "case": "deterministic_split_manifest",
+      "expected": {
+        "splits": {
+          "train": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "validation": [
+            "r5"
+          ],
+          "test": [
+            "r6"
+          ]
+        },
+        "repeatable": true
+      },
+      "actual": {
+        "splits": {
+          "train": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "validation": [
+            "r5"
+          ],
+          "test": [
+            "r6"
+          ]
+        },
+        "repeatable": true
+      },
+      "passed": true
+    },
+    {
+      "case": "overlapping_record_ids",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "errors": [
+          "Overlapping record_id 'r2' found in both 'train' and 'validation'."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "overlapping_group_ids",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "errors": [
+          "Overlapping group_id 'gA' appears in both 'train' and 'validation'."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "non_chronological_timestamps",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "errors": [
+          "Time-series split is not chronological: validation max timestamp (105) must be before test min timestamp (104)."
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}
