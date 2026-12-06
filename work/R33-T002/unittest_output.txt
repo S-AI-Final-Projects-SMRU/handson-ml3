@@ -1,0 +1,16 @@
+$ python3 -m unittest discover -s course-labs/r33-t002 -p "test_*.py" -v
+exit_code=0
+
+test_fixture_is_explicitly_labelled_deterministic_formula_and_non_real (test_manifest.TestDeterministicFormulaFixture.test_fixture_is_explicitly_labelled_deterministic_formula_and_non_real) ... ok
+test_literal_six_row_formula_fixture (test_manifest.TestDeterministicFormulaFixture.test_literal_six_row_formula_fixture) ... ok
+test_chronological_time_series_passes_and_non_chronological_fails (test_manifest.TestSplitManifest.test_chronological_time_series_passes_and_non_chronological_fails) ... ok
+test_exact_record_ids_and_repeatability (test_manifest.TestSplitManifest.test_exact_record_ids_and_repeatability) ... ok
+test_preserves_and_enforces_group_and_user_isolation (test_manifest.TestSplitManifest.test_preserves_and_enforces_group_and_user_isolation) ... ok
+test_rejects_missing_or_invalid_schema_fields (test_manifest.TestSplitManifest.test_rejects_missing_or_invalid_schema_fields) ... ok
+test_rejects_overlapping_record_ids (test_manifest.TestSplitManifest.test_rejects_overlapping_record_ids) ... ok
+test_write_split_manifest_writes_exact_ids_to_disk (test_manifest.TestSplitManifest.test_write_split_manifest_writes_exact_ids_to_disk) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
