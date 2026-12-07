@@ -44,7 +44,8 @@ Optional isolation fields (enforced whenever present):
 
 ## Result & Limits
 
-* `build_split_manifest` deterministically produces disjoint splits (`train`: `["r1", "r2", "r3", "r4"]`, `validation`: `["r5"]`, `test`: `["r6"]`), writes exact `record_id` lists to JSON via `write_split_manifest`, and rejects overlapping record IDs, overlapping groups/users, and non-chronological timestamps.
+* **Files:** `fixture.py` (6-row synthetic fixture), `pipeline.py` (deterministic 4/1/1 split manifest builder & validator), `test_pipeline.py` (unit tests), `run_checks.py` (verification runner).
+* `build_split_manifest` in `pipeline.py` deterministically derives disjoint 4/1/1 splits from position or timestamp order (`train`: `["r1", "r2", "r3", "r4"]`, `validation`: `["r5"]`, `test`: `["r6"]`), writes exact `record_id` lists to JSON via `write_split_manifest`, and rejects overlapping record IDs, overlapping groups/users, and non-chronological timestamps.
 * **Limits:** Designed as a small, CPU-only, offline verification manifest for 6 synthetic formula rows. It does not fit or benchmark a real regression model.
 * **Real-data extension rule:** Any optional extension using real data must separately record its data source, licence, access requirements, and split design.
 
@@ -56,5 +57,5 @@ Optional isolation fields (enforced whenever present):
 python3 -m unittest discover -s course-labs/r33-t002 -p "test_*.py" -v
 ```
 
-The suite exits non-zero if any assertion fails.
+(`test_pipeline.py` is discovered automatically and exits non-zero if any assertion fails.)
 

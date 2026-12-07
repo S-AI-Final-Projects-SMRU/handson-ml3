@@ -22,7 +22,7 @@ from fixture import (
     FIXED_SEED,
     SYNTHETIC_FIXTURE,
 )
-from manifest import (
+from pipeline import (
     build_split_manifest,
     validate_split_manifest,
     write_split_manifest,
@@ -97,7 +97,7 @@ def check_deliberate_failure():
     code = (
         "import sys; sys.path.insert(0, 'course-labs/r33-t002'); "
         "from fixture import SYNTHETIC_FIXTURE; "
-        "from manifest import build_split_manifest; "
+        "from pipeline import build_split_manifest; "
         "m = build_split_manifest(SYNTHETIC_FIXTURE); "
         "assert m['splits']['test'] == ['r999'], 'expected r999, got ' + str(m['splits']['test'])"
     )

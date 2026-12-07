@@ -17,7 +17,7 @@ from fixture import (
     FIXED_SEED,
     SYNTHETIC_FIXTURE,
 )
-from manifest import (
+from pipeline import (
     build_split_manifest,
     validate_split_manifest,
     write_split_manifest,
@@ -69,6 +69,26 @@ class TestSplitManifest(unittest.TestCase):
                 self.assertNotIn(rid, seen_ids)
                 seen_ids.append(rid)
         self.assertEqual(len(seen_ids), 6)
+
+    def test_default_split_derives_from_data_without_hardcoding_r_ids(self):
+        custom_rows = []
+        custom_ids = ["a1", "a2", "a3", "a4", "a5", "a6"]
+        for idx in range(len(custom_ids)):
+            custom_rows.append(
+                {
+                    "record_id": custom_ids[idx],
+                    "x1": idx,
+                    "x2": 1,
+                    "target": 2 * idx + 1,
+                }
+            )
+
+        custom_a = build_split_manifest(custom_rows, seed=FIXED_SEED)
+        custom_b = build_split_manifest(custom_rows, seed=FIXED_SEED)
+        self.assertEqual(custom_a, custom_b)
+        self.assertEqual(custom_a["splits"]["train"], ["a1", "a2", "a3", "a4"])
+        self.assertEqual(custom_a["splits"]["validation"], ["a5"])
+        self.assertEqual(custom_a["splits"]["test"], ["a6"])
 
     def test_write_split_manifest_writes_exact_ids_to_disk(self):
         manifest = build_split_manifest(SYNTHETIC_FIXTURE, seed=FIXED_SEED)

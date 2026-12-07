@@ -10,7 +10,7 @@ import math
 import random
 from pathlib import Path
 
-from fixture import DATASET_METADATA, EXPECTED_SPLIT_IDS, FIXED_SEED
+from fixture import DATASET_METADATA, FIXED_SEED
 
 REQUIRED_FIELDS = ("record_id", "x1", "x2", "target")
 SPLIT_NAMES = ("train", "validation", "test")
@@ -82,23 +82,10 @@ def validate_records(records):
 
 
 def assign_default_splits(records, seed=FIXED_SEED):
-    """Assign records deterministically to train, validation, and test."""
+    """Assign records deterministically to train, validation, and test from the data."""
     record_ids = []
     for row in records:
         record_ids.append(row["record_id"])
-
-    # Exact pinned split for the 6-row formula fixture r1..r6 (when no extra group/user/time keys)
-    if record_ids == ["r1", "r2", "r3", "r4", "r5", "r6"]:
-        if (
-            not has_field_in_any(records, "group_id")
-            and not has_field_in_any(records, "user_id")
-            and not has_field_in_any(records, "timestamp")
-        ):
-            return {
-                "train": list(EXPECTED_SPLIT_IDS["train"]),
-                "validation": list(EXPECTED_SPLIT_IDS["validation"]),
-                "test": list(EXPECTED_SPLIT_IDS["test"]),
-            }
 
     # If timestamps exist on every row, keep chronological order: train < validation < test
     if has_field_in_all(records, "timestamp"):
@@ -161,16 +148,21 @@ def assign_default_splits(records, seed=FIXED_SEED):
                 splits["test"].append(row["record_id"])
         return splits
 
-    # Simple deterministic fallback using the fixed seed
-    if len(records) < 3:
+    # Default data-driven deterministic split by position order with 4/1/1 counts
+    n = len(record_ids)
+    if n < 3:
         raise ValueError("Need at least 3 records for train, validation, and test.")
-    shuffled = list(record_ids)
-    rng = random.Random(seed)
-    rng.shuffle(shuffled)
+
+    test_count = max(1, n // 6)
+    val_count = max(1, n // 6)
+    train_end = n - val_count - test_count
+    if train_end < 1:
+        raise ValueError("Not enough records for train, validation, and test.")
+
     return {
-        "train": shuffled[:-2],
-        "validation": [shuffled[-2]],
-        "test": [shuffled[-1]],
+        "train": record_ids[:train_end],
+        "validation": record_ids[train_end : train_end + val_count],
+        "test": record_ids[train_end + val_count :],
     }
 
 

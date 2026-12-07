@@ -9,7 +9,7 @@
     },
     "actual": {
       "returncode": 0,
-      "test_count": 8
+      "test_count": 9
     },
     "passed": true
   },
@@ -17,7 +17,7 @@
     "description": "Deliberately assert test split == ['r999'] instead of ['r6']",
     "expected_exit_nonzero": true,
     "actual_returncode": 1,
-    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t002'); from fixture import SYNTHETIC_FIXTURE; from manifest import build_split_manifest; m = build_split_manifest(SYNTHETIC_FIXTURE); assert m['splits']['test'] == ['r999'], 'expected r999, got ' + str(m['splits']['test'])\n                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected r999, got ['r6']",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t002'); from fixture import SYNTHETIC_FIXTURE; from pipeline import build_split_manifest; m = build_split_manifest(SYNTHETIC_FIXTURE); assert m['splits']['test'] == ['r999'], 'expected r999, got ' + str(m['splits']['test'])\n                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected r999, got ['r6']",
     "passed": true
   },
   "manifest_cases": [
