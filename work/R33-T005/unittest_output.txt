@@ -1,0 +1,13 @@
+$ python3 -m unittest discover -s course-labs/r33-t005 -p "test_*.py" -v
+exit_code=0
+
+test_explicit_train_validation_test_separation (test_pipeline.TestSyntheticFixtureAndSplits.test_explicit_train_validation_test_separation) ... ok
+test_literal_six_row_formula_fixture_and_metadata (test_pipeline.TestSyntheticFixtureAndSplits.test_literal_six_row_formula_fixture_and_metadata) ... ok
+test_concrete_values_dtype_feature_order_and_shape (test_pipeline.TestTrainOnlyScaler.test_concrete_values_dtype_feature_order_and_shape) ... ok
+test_deliberate_contamination_and_bad_inputs_are_rejected (test_pipeline.TestTrainOnlyScaler.test_deliberate_contamination_and_bad_inputs_are_rejected) ... ok
+test_transform_cannot_fit_or_alter_params_on_held_out_input (test_pipeline.TestTrainOnlyScaler.test_transform_cannot_fit_or_alter_params_on_held_out_input) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

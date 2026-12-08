@@ -1,0 +1,151 @@
+{
+  "task_id": "R33-T005",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t005 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 5
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert test transformed shape == (99, 99) instead of (1, 2)",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t005'); from fixture import split_records; from pipeline import TrainOnlyScaler; s = split_records(); sc = TrainOnlyScaler().fit(s['train']); out = sc.transform(s['test']); assert out['shape'] == (99, 99), 'expected (99, 99), got ' + str(out['shape'])\n                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected (99, 99), got (1, 2)",
+    "passed": true
+  },
+  "preprocessing_cases": [
+    {
+      "case": "train_only_fit_and_transform_shapes_dtype_order",
+      "expected": {
+        "train_shape": [
+          4,
+          2
+        ],
+        "validation_shape": [
+          1,
+          2
+        ],
+        "test_shape": [
+          1,
+          2
+        ],
+        "dtype": "float",
+        "feature_names": [
+          "x1",
+          "x2"
+        ],
+        "params_unchanged_after_transform": true
+      },
+      "actual": {
+        "fitted_params": {
+          "feature_names": [
+            "x1",
+            "x2"
+          ],
+          "fill_values": {
+            "x1": 1.5,
+            "x2": 1.0
+          },
+          "means": {
+            "x1": 1.5,
+            "x2": 1.0
+          },
+          "stds": {
+            "x1": 1.118033988749895,
+            "x2": 1.0
+          },
+          "train_record_ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ]
+        },
+        "train_out": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "float",
+          "feature_names": [
+            "x1",
+            "x2"
+          ],
+          "values": [
+            [
+              -1.3416407864998738,
+              0.0
+            ],
+            [
+              -0.4472135954999579,
+              0.0
+            ],
+            [
+              0.4472135954999579,
+              0.0
+            ],
+            [
+              1.3416407864998738,
+              0.0
+            ]
+          ]
+        },
+        "validation_out": {
+          "shape": [
+            1,
+            2
+          ],
+          "dtype": "float",
+          "feature_names": [
+            "x1",
+            "x2"
+          ],
+          "values": [
+            [
+              2.23606797749979,
+              0.0
+            ]
+          ]
+        },
+        "test_out": {
+          "shape": [
+            1,
+            2
+          ],
+          "dtype": "float",
+          "feature_names": [
+            "x1",
+            "x2"
+          ],
+          "values": [
+            [
+              3.1304951684997055,
+              0.0
+            ]
+          ]
+        },
+        "params_unchanged_after_transform": true
+      },
+      "passed": true
+    },
+    {
+      "case": "deliberate_contamination_rejected",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Contamination detected: held-out record_id 'r6' found inside training rows."
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}
