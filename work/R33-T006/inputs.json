@@ -1,0 +1,221 @@
+{
+  "dataset_metadata": {
+    "task_id": "R33-T006",
+    "inspired_by": "17_autoencoders_gans_and_diffusion_models.ipynb / Tying weights",
+    "fixture_kind": "CPU smoke fixture",
+    "is_synthetic": true,
+    "is_real_dataset": false,
+    "purpose": "pipeline verification only",
+    "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+    "seed": 33,
+    "num_records": 6
+  },
+  "fixed_seed": 33,
+  "synthetic_fixture": [
+    {
+      "record_id": "img-01",
+      "group_id": "grp-01",
+      "pixels": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "label": 0
+    },
+    {
+      "record_id": "img-02",
+      "group_id": "grp-02",
+      "pixels": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "label": 0
+    },
+    {
+      "record_id": "img-03",
+      "group_id": "grp-03",
+      "pixels": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "label": 0
+    },
+    {
+      "record_id": "img-04",
+      "group_id": "grp-04",
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "label": 1
+    },
+    {
+      "record_id": "img-05",
+      "group_id": "grp-05",
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "label": 1
+    },
+    {
+      "record_id": "img-06",
+      "group_id": "grp-06",
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "label": 1
+    }
+  ],
+  "split_record_ids": {
+    "train": [
+      "img-02",
+      "img-04",
+      "img-05",
+      "img-06"
+    ],
+    "validation": [
+      "img-03"
+    ],
+    "test": [
+      "img-01"
+    ]
+  },
+  "smoke_bounds": {
+    "max_samples": 32,
+    "max_epochs": 1,
+    "max_steps": 20
+  }
+}
