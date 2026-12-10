@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "seed": 33,
+  "feature_names": [
+    "x1",
+    "x2"
+  ],
+  "fill_values": {
+    "x1": 1.5,
+    "x2": 1.0
+  },
+  "weights": {
+    "slope_x1": 2.0,
+    "intercept": 1.0
+  },
+  "requires_training_data_at_inference": false,
+  "requires_credentials": false
+}

@@ -1,0 +1,96 @@
+{
+  "task_id": "R33-T010",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t010 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 5
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert prediction for r6 == 999.0 instead of 11.0",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t010'); from fixture import split_records; from pipeline import fit_cleaning_regression, predict_with_artifact; s = split_records(); a = fit_cleaning_regression(s['train']); p = predict_with_artifact(a, [{'record_id': 'r6', 'x1': 5, 'x2': 1}]); assert p[0]['prediction'] == 999.0, 'expected 999.0, got ' + str(p[0]['prediction'])\n                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 999.0, got 11.0",
+    "passed": true
+  },
+  "serialization_cases": [
+    {
+      "case": "before_after_predictions_agree_within_tolerance",
+      "expected": {
+        "within_tolerance": true,
+        "max_abs_diff": 0.0,
+        "predictions": [
+          9.0,
+          11.0,
+          4.0
+        ]
+      },
+      "actual": {
+        "before_preds": [
+          {
+            "record_id": "r5",
+            "prediction": 9.0
+          },
+          {
+            "record_id": "r6",
+            "prediction": 11.0
+          },
+          {
+            "record_id": "r-missing",
+            "prediction": 4.0
+          }
+        ],
+        "after_preds": [
+          {
+            "record_id": "r5",
+            "prediction": 9.0
+          },
+          {
+            "record_id": "r6",
+            "prediction": 11.0
+          },
+          {
+            "record_id": "r-missing",
+            "prediction": 4.0
+          }
+        ],
+        "comparison": {
+          "within_tolerance": true,
+          "tolerance": 1e-09,
+          "max_abs_diff": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_untrusted_pickle",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Refusing untrusted pickle file (/Users/varunshukla/nst/handson-ml3/work/R33-T010/untrusted.pkl); use .json only."
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_schema_version_mismatch",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Schema version mismatch: expected '1.0', got '99.0'"
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}
