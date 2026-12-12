@@ -1,0 +1,88 @@
+{
+  "dataset_metadata": {
+    "task_id": "R33-T009",
+    "inspired_by": "07_ensemble_learning_and_random_forests.ipynb / Gradient Boosting",
+    "is_synthetic": true,
+    "is_real_dataset": false,
+    "purpose": "pipeline verification only",
+    "claims_broad_adversarial_robustness": false,
+    "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+    "seed": 33,
+    "num_records": 8
+  },
+  "fixed_seed": 33,
+  "synthetic_fixture": [
+    {
+      "record_id": "rec-01",
+      "group_id": "grp-01",
+      "x1": 0,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-02",
+      "group_id": "grp-02",
+      "x1": 1,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-03",
+      "group_id": "grp-03",
+      "x1": 2,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-04",
+      "group_id": "grp-04",
+      "x1": 3,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-05",
+      "group_id": "grp-05",
+      "x1": 4,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-06",
+      "group_id": "grp-06",
+      "x1": 5,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-07",
+      "group_id": "grp-07",
+      "x1": 6,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-08",
+      "group_id": "grp-08",
+      "x1": 7,
+      "x2": 1,
+      "label": 1
+    }
+  ],
+  "fixed_stratified_split_record_ids": {
+    "train": [
+      "rec-04",
+      "rec-01",
+      "rec-08",
+      "rec-05"
+    ],
+    "validation": [
+      "rec-03",
+      "rec-06"
+    ],
+    "test": [
+      "rec-02",
+      "rec-07"
+    ]
+  }
+}

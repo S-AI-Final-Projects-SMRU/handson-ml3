@@ -1,0 +1,13 @@
+$ python3 -m unittest discover -s course-labs/r33-t009 -p "test_*.py" -v
+exit_code=0
+
+test_record_order_permutation_preserves_result_after_id_alignment (test_pipeline.TestRobustnessProperty.test_record_order_permutation_preserves_result_after_id_alignment) ... ok
+test_time_order_must_not_be_randomized (test_pipeline.TestRobustnessProperty.test_time_order_must_not_be_randomized) ... ok
+test_unsupported_inputs_are_rejected (test_pipeline.TestRobustnessProperty.test_unsupported_inputs_are_rejected) ... ok
+test_fixed_stratified_split_is_deterministic_disjoint_and_balanced (test_pipeline.TestSyntheticFixtureAndSplit.test_fixed_stratified_split_is_deterministic_disjoint_and_balanced) ... ok
+test_literal_eight_row_fixture_and_metadata (test_pipeline.TestSyntheticFixtureAndSplit.test_literal_eight_row_fixture_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
