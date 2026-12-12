@@ -1,0 +1,245 @@
+{
+  "task_id": "R33-T001",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t001 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 11
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert total_records == 999 instead of 8",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t001'); from fixture import SYNTHETIC_FIXTURE; from validator import validate_records; res = validate_records(SYNTHETIC_FIXTURE); assert res['total_records'] == 999, 'expected 999, got ' + str(res['total_records'])\n                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 999, got 8",
+    "passed": true
+  },
+  "validation_cases": [
+    {
+      "case": "valid_synthetic_fixture",
+      "expected": {
+        "is_valid": true,
+        "total_records": 8,
+        "error_count": 0
+      },
+      "actual": {
+        "is_valid": true,
+        "total_records": 8,
+        "valid_records": 8,
+        "errors": []
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_ids",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 2
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 6,
+        "errors": [
+          {
+            "row_index": 1,
+            "record_id": null,
+            "field": "record_id",
+            "reason": "missing record_id field"
+          },
+          {
+            "row_index": 2,
+            "record_id": "rec-03",
+            "field": "group_id",
+            "reason": "missing group_id: value is None"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate_record_id",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 1
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 7,
+        "errors": [
+          {
+            "row_index": 5,
+            "record_id": "rec-01",
+            "field": "record_id",
+            "reason": "duplicate record_id 'rec-01' (first seen at row 0)"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "malformed_text",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 4
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 4,
+        "errors": [
+          {
+            "row_index": 0,
+            "record_id": null,
+            "field": "record_id",
+            "reason": "missing record_id: blank text"
+          },
+          {
+            "row_index": 3,
+            "record_id": "rec-04",
+            "field": "group_id",
+            "reason": "malformed text: expected str for group_id, got int"
+          },
+          {
+            "row_index": 4,
+            "record_id": "rec-05",
+            "field": "group_id",
+            "reason": "malformed text: group_id contains newline or tab control characters"
+          },
+          {
+            "row_index": 5,
+            "record_id": "rec-06",
+            "field": "group_id",
+            "reason": "malformed text: group_id has extra spaces at start or end"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "malformed_numeric",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 6
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 2,
+        "errors": [
+          {
+            "row_index": 0,
+            "record_id": "rec-01",
+            "field": "x1",
+            "reason": "malformed numeric: expected int or float, got str"
+          },
+          {
+            "row_index": 1,
+            "record_id": "rec-02",
+            "field": "x2",
+            "reason": "malformed numeric: value is NaN or infinity (nan)"
+          },
+          {
+            "row_index": 2,
+            "record_id": "rec-03",
+            "field": "x1",
+            "reason": "malformed numeric: value is NaN or infinity (inf)"
+          },
+          {
+            "row_index": 3,
+            "record_id": "rec-04",
+            "field": "x2",
+            "reason": "malformed numeric: expected number, got bool (True)"
+          },
+          {
+            "row_index": 4,
+            "record_id": "rec-05",
+            "field": "label",
+            "reason": "malformed numeric: expected int 0 or 1, got float"
+          },
+          {
+            "row_index": 5,
+            "record_id": "rec-06",
+            "field": "label",
+            "reason": "invalid label 2: allowed values are 0 or 1"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "malformed_inline_tensor",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 3
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 5,
+        "errors": [
+          {
+            "row_index": 0,
+            "record_id": "rec-01",
+            "field": "x1",
+            "reason": "malformed numeric: expected single number, got list/tensor"
+          },
+          {
+            "row_index": 1,
+            "record_id": "rec-02",
+            "field": "tensor",
+            "reason": "malformed tensor: expected length 2, got 1"
+          },
+          {
+            "row_index": 2,
+            "record_id": "rec-03",
+            "field": "tensor",
+            "reason": "malformed tensor at col 1: malformed numeric: expected int or float, got str"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "malformed_batch_tensor",
+      "expected": {
+        "is_valid": false,
+        "total_records": 8,
+        "error_count": 2
+      },
+      "actual": {
+        "is_valid": false,
+        "total_records": 8,
+        "valid_records": 6,
+        "errors": [
+          {
+            "row_index": 3,
+            "record_id": "rec-04",
+            "field": "tensor",
+            "reason": "malformed tensor: expected row width 2, got 1"
+          },
+          {
+            "row_index": 6,
+            "record_id": "rec-07",
+            "field": "tensor",
+            "reason": "malformed tensor at col 1: malformed numeric: value is NaN or infinity (nan)"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}

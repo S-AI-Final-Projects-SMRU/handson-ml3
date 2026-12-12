@@ -1,0 +1,421 @@
+{
+  "dataset_metadata": {
+    "task_id": "R33-T001",
+    "inspired_by": "03_classification.ipynb / MNIST",
+    "is_synthetic": true,
+    "is_real_mnist": false,
+    "purpose": "pipeline verification only",
+    "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+    "seed": 33,
+    "num_records": 8
+  },
+  "fixed_seed": 33,
+  "valid_synthetic_fixture": [
+    {
+      "record_id": "rec-01",
+      "group_id": "grp-01",
+      "x1": 0,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-02",
+      "group_id": "grp-02",
+      "x1": 1,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-03",
+      "group_id": "grp-03",
+      "x1": 2,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-04",
+      "group_id": "grp-04",
+      "x1": 3,
+      "x2": 1,
+      "label": 0
+    },
+    {
+      "record_id": "rec-05",
+      "group_id": "grp-01",
+      "x1": 4,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-06",
+      "group_id": "grp-02",
+      "x1": 5,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-07",
+      "group_id": "grp-03",
+      "x1": 6,
+      "x2": 1,
+      "label": 1
+    },
+    {
+      "record_id": "rec-08",
+      "group_id": "grp-04",
+      "x1": 7,
+      "x2": 1,
+      "label": 1
+    }
+  ],
+  "fixed_stratified_split_record_ids": {
+    "train": [
+      "rec-02",
+      "rec-03",
+      "rec-06",
+      "rec-07"
+    ],
+    "validation": [
+      "rec-01",
+      "rec-05"
+    ],
+    "test": [
+      "rec-04",
+      "rec-08"
+    ]
+  },
+  "failure_cases": {
+    "missing_ids": [
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-01",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "group_id": "grp-02",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": null,
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-04",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-01",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-02",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-03",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-08",
+        "group_id": "grp-04",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "duplicate_record_id": [
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-01",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-02",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-03",
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-04",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-01",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-02",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-03",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-08",
+        "group_id": "grp-04",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "malformed_text": [
+      {
+        "record_id": "   ",
+        "group_id": "grp-01",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-02",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-03",
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": 404,
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-01\n",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": " grp-02",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-03",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-08",
+        "group_id": "grp-04",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "malformed_numeric": [
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-01",
+        "x1": "not-a-number",
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-02",
+        "x1": 1,
+        "x2": NaN,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-03",
+        "x1": Infinity,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-04",
+        "x1": 3,
+        "x2": true,
+        "label": 0
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-01",
+        "x1": 4,
+        "x2": 1,
+        "label": 0.5
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-02",
+        "x1": 5,
+        "x2": 1,
+        "label": 2
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-03",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-08",
+        "group_id": "grp-04",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "malformed_inline_tensor": [
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-01",
+        "x1": [
+          0,
+          1
+        ],
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-02",
+        "x1": 1,
+        "x2": 1,
+        "label": 0,
+        "tensor": [
+          1
+        ]
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-03",
+        "x1": 2,
+        "x2": 1,
+        "label": 0,
+        "tensor": [
+          2,
+          "bad"
+        ]
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-04",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-01",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-02",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-03",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-08",
+        "group_id": "grp-04",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "malformed_batch_tensor": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        NaN
+      ],
+      [
+        7,
+        1
+      ]
+    ]
+  }
+}
