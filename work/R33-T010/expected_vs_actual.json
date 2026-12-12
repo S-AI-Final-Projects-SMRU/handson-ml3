@@ -76,7 +76,7 @@
       },
       "actual": {
         "rejected": true,
-        "error": "Refusing untrusted pickle file (/Users/varunshukla/nst/handson-ml3/work/R33-T010/untrusted.pkl); use .json only."
+        "error": "Refusing untrusted pickle file (untrusted.pkl); use .json only."
       },
       "passed": true
     },

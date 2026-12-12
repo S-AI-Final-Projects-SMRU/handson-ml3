@@ -11,7 +11,10 @@ import json
 import math
 from pathlib import Path
 
-from fixture import FIXED_SEED
+try:
+    from .fixture import FIXED_SEED
+except ImportError:
+    from fixture import FIXED_SEED
 
 SCHEMA_VERSION = "1.0"
 FEATURE_NAMES = ("x1", "x2")
@@ -205,7 +208,7 @@ def _check_json_path(path):
     """Reject pickle paths and require .json extension."""
     suffix = path.suffix.lower()
     if suffix in (".pkl", ".pickle"):
-        raise ValueError("Refusing untrusted pickle file (" + str(path) + "); use .json only.")
+        raise ValueError("Refusing untrusted pickle file (" + path.name + "); use .json only.")
     if suffix != ".json":
         raise ValueError("Artifact file must use .json extension, got '" + suffix + "'.")
 

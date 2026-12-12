@@ -91,7 +91,7 @@ def main():
     pickle_rejected = False
     pickle_err = ""
     try:
-        load_artifact_json(WORK_DIR / "untrusted.pkl")
+        load_artifact_json("work/R33-T010/untrusted.pkl")
     except ValueError as exc:
         pickle_rejected = True
         pickle_err = str(exc)
