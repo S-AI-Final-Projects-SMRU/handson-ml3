@@ -81,6 +81,7 @@ See [INSTALL.md](INSTALL.md)
 See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
+* [R33-T006: CPU Image Pipeline Smoke Test (17 Autoencoders, GANs, and Diffusion Models / Tying weights)](course-labs/r33-t006/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors
