@@ -81,6 +81,7 @@ See [INSTALL.md](INSTALL.md)
 See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
+* [R33-T005: Train-Only Missing-Value & Scale Pipeline (04 Training Linear Models / Stochastic Gradient Descent)](course-labs/r33-t005/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors
