@@ -1,0 +1,29 @@
+{
+  "task_id": "R33-T002",
+  "fixture_kind": "deterministic formula fixture",
+  "is_synthetic": true,
+  "is_real_dataset": false,
+  "purpose": "pipeline verification only",
+  "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "seed": 33,
+  "counts": {
+    "total": 6,
+    "train": 4,
+    "validation": 1,
+    "test": 1
+  },
+  "splits": {
+    "train": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "validation": [
+      "r5"
+    ],
+    "test": [
+      "r6"
+    ]
+  }
+}
