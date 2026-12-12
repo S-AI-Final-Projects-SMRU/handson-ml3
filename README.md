@@ -81,6 +81,7 @@ See [INSTALL.md](INSTALL.md)
 See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
+* [R33-T004: Classification Evaluation & Cross-Check (06 Decision Trees / Regularization Hyperparameters)](course-labs/r33-t004/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors
