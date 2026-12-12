@@ -1,0 +1,14 @@
+$ python3 -m unittest discover -s course-labs/r33-t008 -p "test_*.py" -v
+exit_code=0
+
+test_aggregate_counts_match_detailed_rows_across_reasons (test_pipeline.TestErrorAnalysisReport.test_aggregate_counts_match_detailed_rows_across_reasons) ... ok
+test_all_correct_predictions_produce_empty_error_report (test_pipeline.TestErrorAnalysisReport.test_all_correct_predictions_produce_empty_error_report) ... ok
+test_failure_cases_reject_bad_inputs (test_pipeline.TestErrorAnalysisReport.test_failure_cases_reject_bad_inputs) ... ok
+test_injected_wrong_prediction_appears_and_correct_does_not (test_pipeline.TestErrorAnalysisReport.test_injected_wrong_prediction_appears_and_correct_does_not) ... ok
+test_explicit_train_validation_test_separation (test_pipeline.TestSyntheticFixtureAndSplits.test_explicit_train_validation_test_separation) ... ok
+test_literal_six_row_formula_fixture_and_metadata (test_pipeline.TestSyntheticFixtureAndSplits.test_literal_six_row_formula_fixture_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
