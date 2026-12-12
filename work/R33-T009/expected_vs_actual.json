@@ -32,28 +32,28 @@
         "purpose": "pipeline verification only",
         "claims_broad_adversarial_robustness": false,
         "original_order_ids": [
-          "rec-01",
-          "rec-05",
-          "rec-04",
-          "rec-08"
+          "rec-03",
+          "rec-06",
+          "rec-02",
+          "rec-07"
         ],
         "permuted_order_ids": [
-          "rec-05",
-          "rec-01",
-          "rec-08",
-          "rec-04"
+          "rec-06",
+          "rec-03",
+          "rec-07",
+          "rec-02"
         ],
         "original_predictions_by_id": {
-          "rec-01": 0,
-          "rec-04": 0,
-          "rec-05": 1,
-          "rec-08": 1
+          "rec-02": 0,
+          "rec-03": 0,
+          "rec-06": 1,
+          "rec-07": 1
         },
         "permuted_predictions_by_id": {
-          "rec-01": 0,
-          "rec-04": 0,
-          "rec-05": 1,
-          "rec-08": 1
+          "rec-02": 0,
+          "rec-03": 0,
+          "rec-06": 1,
+          "rec-07": 1
         },
         "original_accuracy": 1.0,
         "permuted_accuracy": 1.0,

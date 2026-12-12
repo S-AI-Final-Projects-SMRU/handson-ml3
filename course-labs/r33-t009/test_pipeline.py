@@ -57,6 +57,16 @@ class TestSyntheticFixtureAndSplit(unittest.TestCase):
             ones = sum(1 for r in split_a[split_name] if r["label"] == 1)
             self.assertEqual(zeros, ones)
 
+        # Verify stratification works per class even with all-unique, unpaired group_ids
+        unpaired_rows = copy.deepcopy(SYNTHETIC_FIXTURE)
+        for idx, row in enumerate(unpaired_rows):
+            row["group_id"] = "solo-grp-" + str(idx)
+        unpaired_split = build_stratified_split(unpaired_rows, seed=FIXED_SEED + 1)
+        for split_name in ("train", "validation", "test"):
+            zeros = sum(1 for r in unpaired_split[split_name] if r["label"] == 0)
+            ones = sum(1 for r in unpaired_split[split_name] if r["label"] == 1)
+            self.assertEqual(zeros, ones)
+
 
 class TestRobustnessProperty(unittest.TestCase):
     def test_record_order_permutation_preserves_result_after_id_alignment(self):

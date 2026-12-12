@@ -19,12 +19,12 @@ Every fixture row is a `dict` with 5 required fields:
 | Field | Type & Rules |
 | :--- | :--- |
 | `record_id` | Non-empty unique `str` (`rec-01`..`rec-08`) |
-| `group_id` | Non-empty `str` (`grp-01`..`grp-04`), disjoint across splits |
+| `group_id` | Non-empty `str` (`grp-01`..`grp-08`), disjoint across splits |
 | `x1` | Finite scalar `int` or `float` (`0..7` in fixture) |
 | `x2` | Finite scalar `int` or `float` (`1` in fixture) |
 | `label` | `int` in `{0, 1}` (`[0,0,0,0,1,1,1,1]` in fixture) |
 
-* **Fixed stratified split (`seed = 33`):** `train`: 4 rows (`rec-02`, `rec-03`, `rec-06`, `rec-07`), `validation`: 2 rows (`rec-01`, `rec-05`), `test`: 2 rows (`rec-04`, `rec-08`).
+* **Fixed stratified split (`seed = 33`, per-class assignment):** `train`: 4 rows (`rec-04`, `rec-01`, `rec-08`, `rec-05`), `validation`: 2 rows (`rec-03`, `rec-06`), `test`: 2 rows (`rec-02`, `rec-07`).
 
 ---
 
