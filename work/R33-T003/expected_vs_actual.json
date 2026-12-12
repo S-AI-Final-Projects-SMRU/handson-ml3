@@ -1,0 +1,115 @@
+{
+  "task_id": "R33-T003",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t003 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 6
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert majority_label == 99 instead of 0",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t003'); from fixture import get_fixed_splits; from baseline import fit_majority_baseline; s = get_fixed_splits(); m = fit_majority_baseline(s['train']); assert m['majority_label'] == 99, 'expected 99, got ' + str(m['majority_label'])\n                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 99, got 0",
+    "passed": true
+  },
+  "baseline_cases": [
+    {
+      "case": "majority_baseline_fit_and_held_out_eval",
+      "expected": {
+        "majority_label": 0,
+        "train_class_counts": {
+          "0": 2,
+          "1": 1
+        },
+        "test_predictions": [
+          0,
+          0
+        ],
+        "test_accuracy": 0.5,
+        "validation_accuracy": 0.0
+      },
+      "actual": {
+        "model": {
+          "model_type": "majority_class",
+          "majority_label": 0,
+          "train_class_counts": {
+            "0": 2,
+            "1": 1
+          },
+          "train_size": 3
+        },
+        "test_eval": {
+          "is_synthetic": true,
+          "purpose": "pipeline verification only",
+          "record_ids": [
+            "img-03",
+            "img-06"
+          ],
+          "predictions": [
+            0,
+            0
+          ],
+          "actual_labels": [
+            0,
+            1
+          ],
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "validation_eval": {
+          "is_synthetic": true,
+          "purpose": "pipeline verification only",
+          "record_ids": [
+            "img-05"
+          ],
+          "predictions": [
+            0
+          ],
+          "actual_labels": [
+            1
+          ],
+          "correct": 0,
+          "total": 1,
+          "accuracy": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_bad_pixel_shape",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "errors": [
+          "Row 0 pixels must be a 4x4 grid."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_duplicate_record_id",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "errors": [
+          "Duplicate record_id: 'img-01'."
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}

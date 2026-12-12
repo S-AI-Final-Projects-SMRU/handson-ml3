@@ -81,6 +81,7 @@ See [INSTALL.md](INSTALL.md)
 See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
+* [R33-T003: Majority-Class Image Baseline (19 Training and Deploying at Scale / Exporting SavedModels)](course-labs/r33-t003/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors
