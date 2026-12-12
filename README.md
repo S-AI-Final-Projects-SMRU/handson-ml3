@@ -81,6 +81,7 @@ See [INSTALL.md](INSTALL.md)
 See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
+* [R33-T007: Serializable Regression Configuration (02 End-to-End Machine Learning Project / Looking for Correlations)](course-labs/r33-t007/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors

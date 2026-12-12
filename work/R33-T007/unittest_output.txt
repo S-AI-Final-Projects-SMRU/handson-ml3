@@ -1,0 +1,13 @@
+$ python3 -m unittest discover -s course-labs/r33-t007 -p "test_*.py" -v
+exit_code=0
+
+test_contradictory_settings_are_rejected (test_pipeline.TestSerializableConfig.test_contradictory_settings_are_rejected) ... ok
+test_incompatible_input_shape_is_rejected (test_pipeline.TestSerializableConfig.test_incompatible_input_shape_is_rejected) ... ok
+test_reloaded_config_reconstructs_same_split_and_predictions (test_pipeline.TestSerializableConfig.test_reloaded_config_reconstructs_same_split_and_predictions) ... ok
+test_unknown_fields_are_rejected (test_pipeline.TestSerializableConfig.test_unknown_fields_are_rejected) ... ok
+test_literal_six_row_formula_fixture_and_metadata (test_pipeline.TestSyntheticFixture.test_literal_six_row_formula_fixture_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
