@@ -1,0 +1,85 @@
+{
+  "dataset_metadata": {
+    "task_id": "R33-T010",
+    "inspired_by": "02_end_to_end_machine_learning_project.ipynb / Data Cleaning",
+    "fixture_kind": "deterministic formula fixture",
+    "formula": "target = 2 * x1 + 1",
+    "is_synthetic": true,
+    "is_real_dataset": false,
+    "purpose": "pipeline verification only",
+    "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+    "seed": 33,
+    "num_records": 6
+  },
+  "fixed_seed": 33,
+  "synthetic_fixture": [
+    {
+      "record_id": "r1",
+      "x1": 0,
+      "x2": 1,
+      "target": 1
+    },
+    {
+      "record_id": "r2",
+      "x1": 1,
+      "x2": 1,
+      "target": 3
+    },
+    {
+      "record_id": "r3",
+      "x1": 2,
+      "x2": 1,
+      "target": 5
+    },
+    {
+      "record_id": "r4",
+      "x1": 3,
+      "x2": 1,
+      "target": 7
+    },
+    {
+      "record_id": "r5",
+      "x1": 4,
+      "x2": 1,
+      "target": 9
+    },
+    {
+      "record_id": "r6",
+      "x1": 5,
+      "x2": 1,
+      "target": 11
+    }
+  ],
+  "split_record_ids": {
+    "train": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "validation": [
+      "r5"
+    ],
+    "test": [
+      "r6"
+    ]
+  },
+  "inference_rows_without_target_or_training_data": [
+    {
+      "record_id": "r5",
+      "x1": 4,
+      "x2": 1
+    },
+    {
+      "record_id": "r6",
+      "x1": 5,
+      "x2": 1
+    },
+    {
+      "record_id": "r-missing",
+      "x1": null,
+      "x2": 1
+    }
+  ],
+  "saved_artifact_path": "work/R33-T010/model_artifact.json"
+}
