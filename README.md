@@ -85,6 +85,7 @@ See [INSTALL.md](INSTALL.md)
 * [R33-T002: Deterministic Split Manifest (04 Training Linear Models / The Normal Equation)](course-labs/r33-t002/README.md)
 * [R33-T003: Majority-Class Image Baseline (19 Training and Deploying at Scale / Exporting SavedModels)](course-labs/r33-t003/README.md)
 * [R33-T004: Classification Evaluation & Cross-Check (06 Decision Trees / Regularization Hyperparameters)](course-labs/r33-t004/README.md)
+* [R33-T005: Train-Only Missing-Value & Scale Pipeline (04 Training Linear Models / Stochastic Gradient Descent)](course-labs/r33-t005/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors
