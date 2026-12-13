@@ -1,0 +1,130 @@
+{
+  "task_id": "R33-T004",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t004 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 7
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert precision == 0.99 instead of 0.5",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t004'); from pipeline import evaluate_classification; res = evaluate_classification([1, 1, 0, 0], [1, 0, 1, 0]); assert res['precision'] == 0.99, 'expected 0.99, got ' + str(res['precision'])\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 0.99, got 0.5",
+    "passed": true
+  },
+  "evaluation_cases": [
+    {
+      "case": "concrete_binary_precision_recall_0_5",
+      "expected": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "cross_check_passed": true
+      },
+      "actual": {
+        "primary": {
+          "average": "binary",
+          "zero_denominator_policy": "return 0.0 and flag True",
+          "total": 4,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "confusion": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "tn": 1
+          },
+          "zero_denominator": {
+            "precision": false,
+            "recall": false,
+            "f1": false
+          }
+        },
+        "reference": {
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "cross_check_passed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "concrete_macro_precision_recall_0_5",
+      "expected": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "cross_check_passed": true
+      },
+      "actual": {
+        "primary": {
+          "average": "macro",
+          "zero_denominator_policy": "return 0.0 per class and flag True when any class hits 0",
+          "total": 4,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "confusion": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "tn": 1
+          },
+          "zero_denominator": {
+            "precision": false,
+            "recall": false,
+            "f1": false
+          }
+        },
+        "reference": {
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "cross_check_passed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_denominator_precision_safe_0_0",
+      "expected": {
+        "precision": 0.0,
+        "zero_denominator_precision": true
+      },
+      "actual": {
+        "average": "binary",
+        "zero_denominator_policy": "return 0.0 and flag True",
+        "total": 4,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "tn": 2
+        },
+        "zero_denominator": {
+          "precision": true,
+          "recall": false,
+          "f1": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}
