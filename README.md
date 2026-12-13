@@ -87,6 +87,7 @@ See [INSTALL.md](INSTALL.md)
 * [R33-T004: Classification Evaluation & Cross-Check (06 Decision Trees / Regularization Hyperparameters)](course-labs/r33-t004/README.md)
 * [R33-T005: Train-Only Missing-Value & Scale Pipeline (04 Training Linear Models / Stochastic Gradient Descent)](course-labs/r33-t005/README.md)
 * [R33-T006: CPU Image Pipeline Smoke Test (17 Autoencoders, GANs, and Diffusion Models / Tying weights)](course-labs/r33-t006/README.md)
+* [R33-T007: Serializable Regression Configuration (02 End-to-End Machine Learning Project / Looking for Correlations)](course-labs/r33-t007/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 
 ## Contributors

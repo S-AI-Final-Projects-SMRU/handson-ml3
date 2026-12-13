@@ -1,0 +1,33 @@
+{
+  "seed": 33,
+  "schema_version": "1.0",
+  "feature_ordering": [
+    "x1",
+    "x2"
+  ],
+  "split_ids": {
+    "train": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "validation": [
+      "r5"
+    ],
+    "test": [
+      "r6"
+    ]
+  },
+  "algorithm": {
+    "name": "ols_1d",
+    "fit_intercept": true,
+    "l2_penalty": 0.0
+  },
+  "environment": {
+    "python_version": "3.15.2",
+    "python_implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  }
+}
