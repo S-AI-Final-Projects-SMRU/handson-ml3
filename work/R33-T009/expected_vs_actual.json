@@ -1,0 +1,110 @@
+{
+  "task_id": "R33-T009",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t009 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 5
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert original_accuracy == 0.123 instead of 1.0",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t009'); from fixture import FIXED_STRATIFIED_SPLIT; from pipeline import evaluate_order_invariance; s = FIXED_STRATIFIED_SPLIT; res = evaluate_order_invariance(s['train'], s['validation'] + s['test']); assert res['original_accuracy'] == 0.123, 'expected 0.123, got ' + str(res['original_accuracy'])\n                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 0.123, got 1.0",
+    "passed": true
+  },
+  "robustness_cases": [
+    {
+      "case": "record_order_permutation_preserves_id_aligned_result",
+      "expected": {
+        "preserved_after_id_alignment": true,
+        "claims_broad_adversarial_robustness": false
+      },
+      "actual": {
+        "is_synthetic": true,
+        "purpose": "pipeline verification only",
+        "claims_broad_adversarial_robustness": false,
+        "original_order_ids": [
+          "rec-03",
+          "rec-06",
+          "rec-02",
+          "rec-07"
+        ],
+        "permuted_order_ids": [
+          "rec-06",
+          "rec-03",
+          "rec-07",
+          "rec-02"
+        ],
+        "original_predictions_by_id": {
+          "rec-02": 0,
+          "rec-03": 0,
+          "rec-06": 1,
+          "rec-07": 1
+        },
+        "permuted_predictions_by_id": {
+          "rec-02": 0,
+          "rec-03": 0,
+          "rec-06": 1,
+          "rec-07": 1
+        },
+        "original_accuracy": 1.0,
+        "permuted_accuracy": 1.0,
+        "preserved_after_id_alignment": true
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_missing_field",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Missing required field 'x2' at row 0."
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_unseen_category_or_token",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Unsupported/unseen token or non-numeric value in 'x1' at row 0: 'unseen_token'"
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_shape_mismatch",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Shape mismatch at row 0: expected 2 columns."
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_time_order_randomization",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Time order must not be randomized when 'timestamp' is present."
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}
