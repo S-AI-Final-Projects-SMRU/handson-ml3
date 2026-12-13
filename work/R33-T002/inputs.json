@@ -1,0 +1,244 @@
+{
+  "dataset_metadata": {
+    "task_id": "R33-T002",
+    "inspired_by": "04_training_linear_models.ipynb / The Normal Equation",
+    "fixture_kind": "deterministic formula fixture",
+    "formula": "target = 2 * x1 + 1",
+    "is_synthetic": true,
+    "is_real_dataset": false,
+    "purpose": "pipeline verification only",
+    "performance_claim_warning": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+    "seed": 33,
+    "num_records": 6
+  },
+  "fixed_seed": 33,
+  "valid_synthetic_fixture": [
+    {
+      "record_id": "r1",
+      "x1": 0,
+      "x2": 1,
+      "target": 1
+    },
+    {
+      "record_id": "r2",
+      "x1": 1,
+      "x2": 1,
+      "target": 3
+    },
+    {
+      "record_id": "r3",
+      "x1": 2,
+      "x2": 1,
+      "target": 5
+    },
+    {
+      "record_id": "r4",
+      "x1": 3,
+      "x2": 1,
+      "target": 7
+    },
+    {
+      "record_id": "r5",
+      "x1": 4,
+      "x2": 1,
+      "target": 9
+    },
+    {
+      "record_id": "r6",
+      "x1": 5,
+      "x2": 1,
+      "target": 11
+    }
+  ],
+  "expected_split_ids": {
+    "train": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "validation": [
+      "r5"
+    ],
+    "test": [
+      "r6"
+    ]
+  },
+  "failure_cases": {
+    "overlapping_record_ids": {
+      "records": [
+        {
+          "record_id": "r1",
+          "x1": 0,
+          "x2": 1,
+          "target": 1
+        },
+        {
+          "record_id": "r2",
+          "x1": 1,
+          "x2": 1,
+          "target": 3
+        },
+        {
+          "record_id": "r3",
+          "x1": 2,
+          "x2": 1,
+          "target": 5
+        },
+        {
+          "record_id": "r4",
+          "x1": 3,
+          "x2": 1,
+          "target": 7
+        },
+        {
+          "record_id": "r5",
+          "x1": 4,
+          "x2": 1,
+          "target": 9
+        },
+        {
+          "record_id": "r6",
+          "x1": 5,
+          "x2": 1,
+          "target": 11
+        }
+      ],
+      "splits": {
+        "train": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "validation": [
+          "r2",
+          "r5"
+        ],
+        "test": [
+          "r6"
+        ]
+      }
+    },
+    "overlapping_group_ids": {
+      "records": [
+        {
+          "record_id": "r1",
+          "x1": 0,
+          "x2": 1,
+          "target": 1,
+          "group_id": "gA"
+        },
+        {
+          "record_id": "r2",
+          "x1": 1,
+          "x2": 1,
+          "target": 3,
+          "group_id": "gA"
+        },
+        {
+          "record_id": "r3",
+          "x1": 2,
+          "x2": 1,
+          "target": 5,
+          "group_id": "gB"
+        },
+        {
+          "record_id": "r4",
+          "x1": 3,
+          "x2": 1,
+          "target": 7,
+          "group_id": "gB"
+        },
+        {
+          "record_id": "r5",
+          "x1": 4,
+          "x2": 1,
+          "target": 9,
+          "group_id": "gC"
+        },
+        {
+          "record_id": "r6",
+          "x1": 5,
+          "x2": 1,
+          "target": 11,
+          "group_id": "gD"
+        }
+      ],
+      "splits": {
+        "train": [
+          "r1",
+          "r3",
+          "r4"
+        ],
+        "validation": [
+          "r2",
+          "r5"
+        ],
+        "test": [
+          "r6"
+        ]
+      }
+    },
+    "non_chronological_timestamps": {
+      "records": [
+        {
+          "record_id": "r1",
+          "x1": 0,
+          "x2": 1,
+          "target": 1,
+          "timestamp": 100
+        },
+        {
+          "record_id": "r2",
+          "x1": 1,
+          "x2": 1,
+          "target": 3,
+          "timestamp": 101
+        },
+        {
+          "record_id": "r3",
+          "x1": 2,
+          "x2": 1,
+          "target": 5,
+          "timestamp": 102
+        },
+        {
+          "record_id": "r4",
+          "x1": 3,
+          "x2": 1,
+          "target": 7,
+          "timestamp": 103
+        },
+        {
+          "record_id": "r5",
+          "x1": 4,
+          "x2": 1,
+          "target": 9,
+          "timestamp": 104
+        },
+        {
+          "record_id": "r6",
+          "x1": 5,
+          "x2": 1,
+          "target": 11,
+          "timestamp": 105
+        }
+      ],
+      "splits": {
+        "train": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "validation": [
+          "r6"
+        ],
+        "test": [
+          "r5"
+        ]
+      }
+    }
+  }
+}
