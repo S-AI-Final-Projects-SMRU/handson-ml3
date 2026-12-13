@@ -1,0 +1,87 @@
+{
+  "task_id": "R33-T006",
+  "notice": "Synthetic fixture results are for pipeline verification only, not evidence of real-world or clinical performance.",
+  "unittest": {
+    "command": "python3 -m unittest discover -s course-labs/r33-t006 -p \"test_*.py\" -v",
+    "expected": {
+      "returncode": 0,
+      "nonzero_test_count": true
+    },
+    "actual": {
+      "returncode": 0,
+      "test_count": 4
+    },
+    "passed": true
+  },
+  "deliberate_failure_probe": {
+    "description": "Deliberately assert step_count == 999 instead of 4",
+    "expected_exit_nonzero": true,
+    "actual_returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, 'course-labs/r33-t006'); from fixture import split_records; from pipeline import run_smoke_pipeline; s = split_records(); res = run_smoke_pipeline(s['train'], s['validation'] + s['test']); assert res['step_count'] == 999, 'expected 999, got ' + str(res['step_count'])\n                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: expected 999, got 4",
+    "passed": true
+  },
+  "smoke_cases": [
+    {
+      "case": "bounded_cpu_smoke_run",
+      "expected": {
+        "epochs_run": 1,
+        "step_count": 4,
+        "prediction_shape": [
+          2
+        ],
+        "reconstruction_shape": [
+          2,
+          4,
+          4
+        ],
+        "all_outputs_finite": true,
+        "asserts_useful_accuracy": false
+      },
+      "actual": {
+        "model_kind": "tiny CPU tied-weight smoke model (naive/bounded, interface check only)",
+        "epochs_run": 1,
+        "step_count": 4,
+        "final_train_loss": 0.24805638582674133,
+        "held_out_loss": 0.0,
+        "predictions": [
+          0,
+          0
+        ],
+        "prediction_shape": [
+          2
+        ],
+        "reconstruction_shape": [
+          2,
+          4,
+          4
+        ],
+        "all_outputs_finite": true,
+        "asserts_useful_accuracy": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_epochs_above_1",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "epochs must be 1 (at most 1)."
+      },
+      "passed": true
+    },
+    {
+      "case": "reject_out_of_range_pixel",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "error": "Row 0 pixel must be an int in 0..255."
+      },
+      "passed": true
+    }
+  ],
+  "overall_passed": true
+}

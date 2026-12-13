@@ -1,0 +1,15 @@
+$ python3 -m unittest discover -s course-labs/r33-t004 -p "test_*.py" -v
+exit_code=0
+
+test_averaging_modes_binary_vs_macro_cross_check (test_pipeline.TestClassificationEvaluation.test_averaging_modes_binary_vs_macro_cross_check) ... ok
+test_concrete_required_metric_example (test_pipeline.TestClassificationEvaluation.test_concrete_required_metric_example) ... ok
+test_failure_cases_raise_value_error (test_pipeline.TestClassificationEvaluation.test_failure_cases_raise_value_error) ... ok
+test_held_out_fixture_evaluation_smoke_check (test_pipeline.TestClassificationEvaluation.test_held_out_fixture_evaluation_smoke_check) ... ok
+test_zero_denominator_behavior_returns_zero_and_flags_safely (test_pipeline.TestClassificationEvaluation.test_zero_denominator_behavior_returns_zero_and_flags_safely) ... ok
+test_fixed_stratified_split_is_deterministic_disjoint_and_balanced (test_pipeline.TestSyntheticFixtureAndStratifiedSplit.test_fixed_stratified_split_is_deterministic_disjoint_and_balanced) ... ok
+test_literal_eight_row_fixture_and_metadata (test_pipeline.TestSyntheticFixtureAndStratifiedSplit.test_literal_eight_row_fixture_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

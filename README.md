@@ -82,6 +82,11 @@ See [INSTALL.md](INSTALL.md)
 
 ## Course Labs
 * [R33-T010: Safe Save/Reload & Inference Schema Validation (02 End-to-End Machine Learning Project / Data Cleaning)](course-labs/r33-t010/README.md)
+* [R33-T002: Deterministic Split Manifest (04 Training Linear Models / The Normal Equation)](course-labs/r33-t002/README.md)
+* [R33-T003: Majority-Class Image Baseline (19 Training and Deploying at Scale / Exporting SavedModels)](course-labs/r33-t003/README.md)
+* [R33-T004: Classification Evaluation & Cross-Check (06 Decision Trees / Regularization Hyperparameters)](course-labs/r33-t004/README.md)
+* [R33-T005: Train-Only Missing-Value & Scale Pipeline (04 Training Linear Models / Stochastic Gradient Descent)](course-labs/r33-t005/README.md)
+* [R33-T006: CPU Image Pipeline Smoke Test (17 Autoencoders, GANs, and Diffusion Models / Tying weights)](course-labs/r33-t006/README.md)
 * [R33-T007: Serializable Regression Configuration (02 End-to-End Machine Learning Project / Looking for Correlations)](course-labs/r33-t007/README.md)
 * [R33-T008: Regression Error-Analysis Report (04 Training Linear Models / Learning Curves)](course-labs/r33-t008/README.md)
 

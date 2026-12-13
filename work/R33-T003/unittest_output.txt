@@ -1,0 +1,14 @@
+$ python3 -m unittest discover -s course-labs/r33-t003 -p "test_*.py" -v
+exit_code=0
+
+test_baseline_uses_only_training_data (test_baseline.TestMajorityBaseline.test_baseline_uses_only_training_data) ... ok
+test_concrete_fit_on_train_and_eval_on_held_out_test (test_baseline.TestMajorityBaseline.test_concrete_fit_on_train_and_eval_on_held_out_test) ... ok
+test_failure_cases_reject_invalid_inputs_and_split_leakage (test_baseline.TestMajorityBaseline.test_failure_cases_reject_invalid_inputs_and_split_leakage) ... ok
+test_literal_six_image_fixture_values (test_baseline.TestSmokeFixtureAndSplits.test_literal_six_image_fixture_values) ... ok
+test_synthetic_fixture_labelled_pipeline_verification_only (test_baseline.TestSmokeFixtureAndSplits.test_synthetic_fixture_labelled_pipeline_verification_only) ... ok
+test_train_validation_test_separation_is_explicit_and_disjoint (test_baseline.TestSmokeFixtureAndSplits.test_train_validation_test_separation_is_explicit_and_disjoint) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

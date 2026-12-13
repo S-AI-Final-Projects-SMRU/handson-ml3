@@ -1,0 +1,12 @@
+$ python3 -m unittest discover -s course-labs/r33-t006 -p "test_*.py" -v
+exit_code=0
+
+test_explicit_train_validation_test_separation (test_pipeline.TestSmokeFixtureAndSplits.test_explicit_train_validation_test_separation) ... ok
+test_literal_six_image_fixture_values_and_labels (test_pipeline.TestSmokeFixtureAndSplits.test_literal_six_image_fixture_values_and_labels) ... ok
+test_bounded_smoke_run_finite_outputs_shape_and_step_count (test_pipeline.TestSmokePipeline.test_bounded_smoke_run_finite_outputs_shape_and_step_count) ... ok
+test_failure_cases_reject_excess_bounds_and_bad_data (test_pipeline.TestSmokePipeline.test_failure_cases_reject_excess_bounds_and_bad_data) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
