@@ -1,0 +1,13 @@
+$ python3 -m unittest discover -s course-labs/r33-t010 -p "test_*.py" -v
+exit_code=0
+
+test_before_after_predictions_agree_without_training_data_or_creds (test_pipeline.TestSaveReloadInference.test_before_after_predictions_agree_without_training_data_or_creds) ... ok
+test_inference_schema_failures_and_tolerance_mismatch (test_pipeline.TestSaveReloadInference.test_inference_schema_failures_and_tolerance_mismatch) ... ok
+test_schema_version_mismatch_and_pickle_are_rejected (test_pipeline.TestSaveReloadInference.test_schema_version_mismatch_and_pickle_are_rejected) ... ok
+test_explicit_train_validation_test_separation (test_pipeline.TestSyntheticFixtureAndSplits.test_explicit_train_validation_test_separation) ... ok
+test_literal_six_row_formula_fixture_and_metadata (test_pipeline.TestSyntheticFixtureAndSplits.test_literal_six_row_formula_fixture_and_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
